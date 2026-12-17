@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- 1. DER SEITENTITEL (Sehr wichtig für Google & den Browser-Tab) -->
+    <title>Eine Reise durch Kopenhagen und Umgebung</title>
+    
+    <!-- 2. DIE BESCHREIBUNG (Der Text, den man bei Google unter dem Link liest) -->
+    <meta name="description" content="Reisebericht und Fotogalerie zu den originalen Drehorten der Olsenbande in Kopenhagen, Valby, Vridsløselille, Schloss Vallø, Faxe und Gedser.">
+    
+    <!-- 3. SCHLÜSSELWÖRTER -->
+    <meta name="keywords" content="Olsenbande, Kopenhagen, Drehorte, Reisebericht, Vridsløselille, Valby, Nordisk Film, Schloss Vallø, Stellwerk Gedser, Fotografie">
+
+    <title>Kopenhagen Olsenbande Reise</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .gallery-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 15px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .caption {
+            margin-top: 12px;
+            font-size: 0.95rem;
+        }
+        .caption strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #d32f2f; /* Kräftiges Olsenbande-Rot */
+        }
+        .video-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        video {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        summary {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #d32f2f;
+            cursor: pointer;
+            user-select: none;
+            padding: 5px 0;
+        }
+        summary:hover {
+            text-decoration: underline;
+        }
+        .impressum-content {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            margin-bottom: 200px;
+        }
+        
+        /* --- KOPENHAGEN OLSENBANDE HEADER --- */
+        .olsen-header {
+            position: relative;
+            /* Kräftiges DSB-Rot im Verlauf zu einem tiefen Abend-Dunkelrot */
+            background: linear-gradient(180deg, #b22222 0%, #7a1111 60%, #4a0505 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 90px 20px 150px 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.35);
+            border-radius: 0 0 12px 12px;
+            margin-bottom: 40px;
+            border-bottom: 5px solid #d4af37; /* Franz-Jäger-Goldkante */
+        }
+
+
+        .olsen-header-content {
+            position: relative;
+            z-index: 3;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .olsen-header h1 {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            font-size: 3.8em;
+            margin: 0 0 12px 0;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow: 4px 4px 0px #1a1515;
+            text-transform: uppercase;
+        }
+
+        .olsen-header p {
+            font-family: 'Courier New', Courier, monospace; /* Plan-Schreibmaschinen-Vibe */
+            font-size: 1.3em;
+            margin: 0 auto;
+            color: #ffd166; /* Goldgelb */
+            font-weight: bold;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
+            letter-spacing: 0.5px;
+        }
+
+        /* Knackige, kontrastreiche Kopenhagen-Silhouette */
+        .copenhagen-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 140px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .olsen-header {
+                padding: 70px 15px 120px 15px;
+            }
+            .olsen-header h1 {
+                font-size: 2.5em;
+            }
+            .olsen-header p {
+                font-size: 1.05em;
+            }
+        }        
+    </style>
+</head>
+<body>
+
+<header class="olsen-header">
+    <div class="olsen-header-content">
+        <h1>
+</h1>
+        <p>Auf den Spuren von Egons genialen Coups durch Kopenhagen</p>
+    </div>
+
+    <!-- Scharf gezeichnete Kulisse: Gefängnis, Börsenturm, Rathaus, Rangierlok mit Franz-Jäger-Waggon, Knippelsbro, Schrebergarten & Stellwerk -->
+    <svg class="copenhagen-silhouette" viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://w3.org">
+        <!-- Haupt-Silhouette (Dunkles Anthrazit für perfekten Kontrast vor dem Morgenrot) -->
+        <g fill="#16191c">
+            <!-- Grundlinie / Gleisbett -->
+            <path d="M0,140 L0,125 L1440,125 L1440,140 Z"/>
+            
+            <!-- 1. Vridsløselille Gefängnis (Ganz links mit Turm und kleiner Uhr) -->
+            <rect x="20" y="75" width="180" height="50"/>
+            <rect x="95" y="45" width="30" height="30"/> 
+            <path d="M90,45 L110,25 L130,45 Z"/> 
+            <circle cx="110" cy="53" r="4" fill="#ffd166"/> 
+            <circle cx="110" cy="53" r="2.5" fill="#16191c"/>
+            <rect x="85" y="90" width="50" height="35" fill="#0c0e10"/> <!-- Das berühmte grüne Tor -->
+
+            <!-- 2. Börsenturm Børsen (Mitte-links) -->
+            <rect x="280" y="100" width="110" height="25"/>
+            <path d="M330,100 L335,15 L325,15 Z"/>
+            <path d="M320,100 Q330,60 332,15 Q335,60 345,100 Z"/>
+            
+            <!-- 3. Kopenhagener Rathaus mit Turmuhr (Mitte) -->
+            <rect x="490" y="80" width="90" height="45"/>
+            <rect x="515" y="25" width="40" height="55"/> 
+            <path d="M510,25 L535,2 L560,25 Z"/> 
+            <circle cx="535" cy="45" r="8" fill="#ffd166"/> 
+            <circle cx="535" cy="45" r="6" fill="#16191c"/>
+
+            <!-- 4. Franz-Jäger-Tresorwaggon auf dem Gleis (Anthrazit mit gelben Akzenten) -->
+            <g>
+                <!-- Kupplung zwischen Waggon und Lok -->
+                <rect x="758" y="114" width="14" height="3"/>
+
+                <!-- Waggon-Plattform / Fahrgestell -->
+                <rect x="680" y="115" width="80" height="4"/>
+                <circle cx="695" cy="121" r="3.5" stroke="#ffd166" stroke-width="1"/>
+                <circle cx="745" cy="121" r="3.5" stroke="#ffd166" stroke-width="1"/>
+                <!-- Der gepanzerte Franz-Jäger-Tresor auf der Ladefläche -->
+                <rect x="702" y="88" width="36" height="27" stroke="#ffd166" stroke-width="1"/>
+                <circle cx="720" cy="101" r="4" fill="none" stroke="#ffd166" stroke-width="1.2"/>
+            </g>
+
+            <!-- 5. Knippelsbro / Knüppelbrücke (Mitte-rechts) -->
+            <rect x="890" y="110" width="200" height="15"/> 
+            <rect x="915" y="65" width="30" height="45"/> 
+            <path d="M910,65 L930,55 L950,65 Z"/>
+            <rect x="1035" y="65" width="30" height="45"/> 
+            <path d="M1030,65 L1050,55 L1070,65 Z"/>
+
+            <!-- 6. Brodersens kleiner Schrebergarten (Direkt links neben dem Stellwerk) -->
+            <path d="M1150,125 L1150,110 L1154,110 L1154,125 M1158,125 L1158,110 L1162,110 L1162,125 M1166,125 L1166,110 L1170,110 L1170,125 M1174,125 L1174,110 L1178,110 L1178,125 M1182,125 L1182,110 L1186,110 L1186,125 M1190,125 L1190,110 L1194,110 L1194,125 M1198,125 L1198,110 L1202,110 L1202,125 M1206,125 L1206,110 L1210,110 L1210,125 M1214,125 L1214,110 L1218,110 L1218,125 M1222,125 L1222,110 L1226,110 L1226,125" stroke="#16191c" stroke-width="1.5"/>
+            <line x1="1150" y1="114" x2="1226" y2="114" stroke="#16191c" stroke-width="1.5"/>
+            <line x1="1150" y1="121" x2="1226" y2="121" stroke="#16191c" stroke-width="1.5"/>
+            
+            <!-- Der Fahnenmast im Garten -->
+            <line x1="1185" y1="125" x2="1185" y2="60" stroke="#16191c" stroke-width="2"/>
+            <circle cx="1185" cy="59" r="1.5" fill="#ffd166"/>
+
+            <!-- 7. Stellwerk "Det Gule Palæ" (Ganz rechts) -->
+            <rect x="1230" y="55" width="75" height="70"/> 
+            <path d="M1220,55 L1267.5,25 L1315,55 Z"/> 
+            <rect x="1220" y="65" width="25" height="25"/> 
+        </g>
+
+        <!-- Kleine DSB-Rangierlokomotive in originalem Orange (Traktor 57) -->
+        <g>
+            <!-- Dunkles Fahrgestell und Räder -->
+            <rect x="770" y="113" width="52" height="6" fill="#16191c"/>
+            <circle cx="782" cy="121" r="4" fill="#16191c" stroke="#ffd166" stroke-width="1"/>
+            <circle cx="810" cy="121" r="4" fill="#16191c" stroke="#ffd166" stroke-width="1"/>
+            
+            <!-- Orangener Aufbau (Führerhaus & Motorvorbau) -->
+            <rect x="774" y="88" width="22" height="25" fill="#e65100"/>
+            <rect x="796" y="97" width="24" height="16" fill="#e65100"/>
+            
+            <!-- Dunkles Dach, Schornstein & beleuchtetes Fenster -->
+            <rect x="771" y="85" width="28" height="3" fill="#16191c"/>
+            <rect x="812" y="89" width="4" height="8" fill="#16191c"/>
+            <rect x="778" y="92" width="14" height="10" fill="#ffd166"/>
+        </g>
+
+        <!-- Dänische Flagge (Dannebrog) am Mast im Schrebergarten -->
+        <g>
+            <rect x="1186" y="64" width="22" height="15" fill="#d32f2f"/>
+            <line x1="1193" y1="64" x2="1193" y2="79" stroke="#ffffff" stroke-width="2.5"/>
+            <line x1="1186" y1="71" x2="1208" y2="71" stroke="#ffffff" stroke-width="2.5"/>
+        </g>
+        
+        <!-- Gelbe, kontrastreiche Gleislinien auf dem Boden -->
+        <line x1="0" y1="131" x2="1440" y2="131" stroke="#ffd166" stroke-width="1.5" opacity="0.6"/>
+        <line x1="0" y1="136" x2="1440" y2="136" stroke="#ffd166" stroke-width="1.5" opacity="0.8"/>
+    </svg>
+</header>
+    
+    <div class="gallery">
+
+
+
+<div class="gallery-item">
+    <!-- Phantomzeichnung der 3 Hüte (Egon: Melone deutlich flacher und gestauchter) -->
+    <svg viewBox="0 0 350 220" style="width: 100%; height: 220px; background: linear-gradient(135deg, #1f2937 0%, #111827 100%); border-radius: 4px; display: block;" xmlns="http://w3.org">
+        <!-- Dekoratives Hintergrundraster (Egons genialer Plan) -->
+        <g stroke="#ffffff" stroke-width="0.5" opacity="0.07">
+            <line x1="0" y1="55" x2="350" y2="55" />
+            <line x1="0" y1="110" x2="350" y2="110" />
+            <line x1="0" y1="165" x2="350" y2="165" />
+            <line x1="87.5" y1="0" x2="87.5" y2="220" />
+            <line x1="175" y1="0" x2="175" y2="220" />
+            <line x1="262.5" y1="0" x2="262.5" y2="220" />
+        </g>
+
+        <!-- Gruppe für alle 3 Hüte (Anthrazit-Silhouetten mit goldenen Konturen) -->
+        <g fill="#0b0f17" stroke="#ffd166" stroke-width="1.5">
+            
+            <!-- 1. BENNYS HUT (Links) -->
+            <g transform="translate(30, 80) scale(0.85) rotate(-5)">
+                <path d="M5,75 Q60,55 115,75 C100,80 20,80 5,75 Z" />
+                <path d="M25,73 Q20,30 40,25 Q60,35 80,25 Q100,30 95,73 Z" />
+                <path d="M24,65 Q60,58 96,65 L95,72 Q60,65 24,72 Z" fill="#ffd166" stroke="none" />
+            </g>
+
+            <!-- 2. EGONS MELONE (Mitte - Deutlich flacher, kompakter und gestaucht) -->
+            <g transform="translate(142, 58) scale(0.95)">
+                <!-- Krone: Stark verkürzte Höhe mit flacher Oberseite -->
+                <path d="M22,54 C19,25 35,20 45,20 C55,20 71,25 68,54 Z" />
+                <!-- Schwarzes Hutband -->
+                <path d="M21,44 Q45,41 69,44 L68,52 Q45,49 22,52 Z" fill="#0b0f17" />
+                <!-- Krempe: Kleiner, kompakter Durchmesser -->
+                <path d="M12,55 Q45,52 78,55 C68,59 22,59 12,55 Z" />
+            </g>
+
+            <!-- 3. KJELDS MÜTZE (Rechts) -->
+            <g transform="translate(225, 90) scale(1)">
+                <path d="M2,45 Q5,25 48,23 Q91,25 94,45 Q48,54 2,45 Z" />
+                <path d="M12,46 Q48,50 84,46 Q48,60 12,46 Z" fill="#0b0f17" />
+                <path d="M48,23 L48,48" stroke="#ffd166" stroke-width="1" opacity="0.6" />
+                <circle cx="48" cy="23" r="3.5" fill="#ffd166" />
+            </g>
+            
+        </g>
+
+        <!-- Textzug im Hintergrund -->
+        <text x="175" y="195" font-family="'Courier New', monospace" font-size="14" fill="#ffd166" font-weight="bold" letter-spacing="4" text-anchor="middle" opacity="0.85">     
+        </text>
+    </svg>
+    <div class="caption">
+        <strong>Dann wollen wir mal sehen, was wir so gefunden haben.</strong>
+        Vielleicht sieht man nun die Filme mit etwas „anderen“ Augen.
+    </div>
+</div>
+
+
+<!-- Bild 1 -->
+<div class="gallery-item">
+    <img src="bild1.jpg" alt="Königliches Theater Kopenhagen" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Königliches Theater</strong>
+        Dieser Platz ist ohnehin das Zentrum vieler Coups. Im Hintergrund ist noch das Magasin du Nord zu sehen. Rechts – hier nicht sichtbar – der Standort der ehemaligen Parkuhren, das Christian-IX.-Denkmal und ein Stück um die Ecke dann das Palasttheater. Die Filme wurden anscheinend hauptsächlich für die Kopenhagener gemacht, die ihre Stadt in den Filmen wiederfinden konnten.
+    </div>
+</div>
+
+<!-- Bild 2 -->
+<div class="gallery-item">
+    <img src="bild2.jpg" alt="Magasin du Nord Kopenhagen" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Magasin du Nord</strong>
+        Durch die Stadt fortbewegen kann man sich hervorragend mit der Metro. Zufälligerweise erwischten wir beim Aussteigen eine Station genau unter dem obigen Gebäude und kamen direkt vorne am Haupteingang heraus.        
+    </div>
+</div>
+
+<!-- Bild 3 -->
+<div class="gallery-item">
+    <img src="bild3.jpg" alt="Haupteingang Magasin du Nord" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Haupteingang</strong>
+        Ein sehr weitläufiges Kaufhaus über mehrere Etagen, das direkt an die Metro angeschlossen ist.
+    </div>
+</div>
+
+<!-- Bild 4 -->
+<div class="gallery-item">
+    <img src="bild4.jpg" alt="Metrostation Kopenhagen" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Metro</strong>
+        Hier ging es hinunter zur Bahn.
+    </div>
+</div>
+
+<!-- Bild 5 -->
+<div class="gallery-item">
+    <img src="bild5.jpg" alt="Christian-IX.-Denkmal Kongens Nytorv" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Christian-IX.-Denkmal</strong>
+        Genau hinter dem Zaun stand Egon und gab Kjeld in aller Herrgottsfrühe Anweisungen, als dieser mit dem Parkuhrenausleerer telefonieren sollte.
+    </div>
+</div>
+
+<!-- Bild 6 -->
+<div class="gallery-item">
+    <img src="bild6.jpg" alt="Königliches Theater Kopenhagen" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Königliches Theater</strong>
+        Durch dieses Haus sprengten, sägten und hämmerten sich die Bande hindurch, um an den Koffer zu gelangen. Natürlich waren die Innenaufnahmen alle aus dem Studionachbau.
+    </div>
+</div>
+
+<!-- Bild 7 -->
+<div class="gallery-item">
+    <img src="bild7.jpg" alt="Historische Aufnahme des Palads Teatret Kopenhagen" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Palads Kino (Historische Ansicht)</strong>
+        Auch an diesem Ort schlug die Bande zu und versteckte sich nach der Vorstellung in den Toilettenräumen, um sich nachts im Kino einschließen zu lassen. In Wirklichkeit feierten genau hier die dänischen Originalfilme traditionell ihre feierlichen Uraufführungen. Da das farbenfrohe Gebäude im Zuge eines großen Modernisierungsprojekts durch den Aufbau neuer Etagen stark verändert wird, ist dieses Foto mittlerweile ein wertvolles Stück Zeitgeschichte.
+    </div>
+</div>
+
+<!-- Bild 8 -->
+<div class="gallery-item">
+    <img src="bild8.jpg" alt="Kopenhagener Rathausplatz" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Das Rathaus</strong>
+        Die Dreharbeiten erfolgten auch hier immer recht früh am Morgen, da der Rathausplatz dann noch menschenleer war. Bei unserem ersten Besuch war der Platz wegen Bauarbeiten noch eingezäunt.
+    </div>
+</div>
+
+<!-- Bild 9 -->
+<div class="gallery-item">
+    <img src="bild9.jpg" alt="Die große Rathausuhr in Kopenhagen" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Die Rathausuhr</strong>
+        An dieser Uhr hing Egon – allerdings nicht in echt, sondern als Puppe, die aus der Ferne aufgenommen wurde. Für die Nahaufnahmen gab es im Studio einen Nachbau. Dieser konnte auch flach auf dem Boden liegen. Das hat die Kletterübungen beim Dreh erheblich vereinfacht.
+    </div>
+</div>
+
+<!-- Bild 9a -->
+<div class="gallery-item">
+    <img src="bild9a.jpg" alt="" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Hoher Turm</strong>
+    </div>
+</div>
+
+
+<!-- Bild 10 -->
+<div class="gallery-item">
+    <img src="bild10.jpg" alt="Der Caritasbrunnen am Gammeltorv" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Der Caritasbrunnen</strong>
+        Die folgenden Orte waren schon ziemlich mit Laufarbeit verbunden. Hier der Caritasbrunnen, und zwar genau die Stelle, an der Kjeld saß und Benny hockte, als sie sich nach einem schiefgegangenen Coup versteckten. Die Stelle befindet sich bei Vorderansicht des Brunnens hinten, oben rechts. Für Kjelds Sitzposition im Film wurden vermutlich einige Steine weggeräumt.
+    </div>
+</div>
+
+<!-- Bild 11 -->
+<div class="gallery-item">
+    <img src="bild11.jpg" alt="Filmeinstellung am Caritasbrunnen" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Film-Einstellung</strong>
+        Geht man an der Oberseite des Brunnens ein paar Schritte über eine Brücke, so kommt man genau zu einer bekannten Einstellung aus dem Film. Heute fehlt allerdings die zweite damals vorhandene Brücke, über die die Bande und ihr Verfolger liefen.
+    </div>
+</div>
+
+<!-- Bild 12 -->
+<div class="gallery-item">
+    <img src="bild12.jpg" alt="Schloss Amalienborg Kopenhagen" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Schloss Amalienborg</strong>
+        An dieser Stelle versuchte die Bande, dem Schwarzen Baron den Film abzunehmen. Auf dem Bild ist neben dem Palastgebäude auch zufällig noch ein Poller zu sehen. Für den Film wurde ein Eckpoller extra präpariert, damit die kleine Filmdose auf dem Seitenrand abgestellt werden konnte. Übrigens patrouilliert dort auch die Palastwache, der man nicht unbedingt im Weg stehen sollte (macht einen besseren Eindruck). Sie zeigte auch durch einen Armschwenk an, wo sie gleich abbiegen würde.
+    </div>
+</div>
+
+<!-- Bild 13 -->
+<div class="gallery-item">
+    <img src="bild13.jpg" alt="Polizeipräsidium Politigården Kopenhagen" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Polizeipräsidium (Politigården)</strong>
+        Die Arbeitsstätte von Kriminalkommissar Jensen und seinem Assistenten Holm, die unermüdlich mal mehr und mal weniger erfolgreich die Olsenbande jagten. Das ist ein wirkliches Polizeigebäude.
+    </div>
+</div>
+
+<!-- Bild 14 -->
+<div class="gallery-item">
+    <img src="bild14.jpg" alt="Kreisrunder Innenhof Politigården" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Innenhof des Politigården</strong>
+        Nachdem ein dort vorbeilaufender Polizist verschwunden war, entstand dieses Bild. Heute ist der Hof leider nicht mehr so frei zugänglich wie früher.
+    </div>
+</div>
+
+<!-- Bild 15 -->
+<div class="gallery-item">
+    <img src="bild15.jpg" alt="Klappbrücke Knippelsbro Kopenhagen" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Klappbrücke Knippelsbro</strong>
+        Diese Brücke spielte ebenfalls eine wichtige Rolle in den Filmen. Der Fußweg dorthin führte uns allerdings an ziemlich viel befahrenen Straßen entlang. Unter anderem fuhr genau hier Børge mit seinem überhohen Boot zum Verdruß des Wärters in den Binnenhafen ein.
+    </div>
+</div>        
+        
+<!-- Bild 16 -->
+<div class="gallery-item">
+    <img src="bild16.jpg" alt="Das Zirkusgebäude Cirkusbygningen Kopenhagen" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Zirkusgebäude (Cirkusbygningen)</strong>
+        Auch dieser markante Kuppelbau am Axeltorv hat seinen festen Platz in Egons Plänen. Im fünften Teil (»Die Olsenbande läuft Amok«) parkt die Bande direkt hier, um im Schutz des Gebäudes unbemerkt den genialen Plan für den Einbruch im gegenüberliegenden Palads-Kino zu besprechen.
+    </div>
+</div>
+
+<!-- Bild 17 -->
+<div class="gallery-item">
+    <img src="bild17.jpg" alt="Nebengebäude des Staatsgefängnisses Vridsløselille" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Nebengelass Staatsgefängnis</strong>
+        Abgelegen und deshalb am besten mit dem Zug zu erreichen: das ehemalige Staatsgefängnis Vridsløselille. Die Nebengebäude geben einen deutlichen Hinweis auf dessen frühere Nutzung.
+    </div>
+</div>
+
+<!-- Bild 18 -->
+<div class="gallery-item">
+    <img src="bild18.jpg" alt="Das berühmte grüne Gefängnistor von Vridsløselille" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Haupteingang mit der markanten Tür</strong>
+        Hier ist Egon immer mit seinem neuen Plan herausgekommen und am Ende meistens wieder eingefahren. Wenn jemand einen Coup vorhat, hier ein paar Tipps: 1. Abwarten, bis die Luft rein ist, manchmal laufen dort noch Leute herum. 2. Sehr schnell loslegen. Nach etwa drei Minuten muss alles erledigt sein, denn dann kommt der Wachschutz. Kameras gibt es dort reichlich, obwohl das Gebäude momentan stillgelegt ist. Und 3. Sich schnell und unauffällig ein Stück entfernen. Mächtig gewaltig!
+    </div>
+</div>
+
+<!-- Bild 19 -->
+<div class="gallery-item">
+    <img src="bild19.jpg" alt="Trostlose Stimmung am alten Gefängnisgelände" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Stimmung vor Ort</strong>
+        Da, wo einst die gepflegte Hecke war, ist heute eine kahle Abstellfläche. Die Bäume links und rechts gibt es auch nicht mehr, und die Straße ist mittlerweile sehr abgenutzt. Das graue Wetter tut sein Übriges zu der dort herrschenden Stimmung, die an erfolgreiche, aber längst vergangene Zeiten erinnert. Aber genau das passt hervorragend zu diesem historischen Ort.
+    </div>
+</div>
+
+<!-- Bild 20 -->
+<div class="gallery-item">
+    <img src="bild20.jpg" alt="Die Seitenstraße Fængselsvej Albertslund" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Nebenstraße (Fængselsvej)</strong>
+        Aus der Seitenstraße rechts bog immer Benny mit seinem Auto ein, um Egon abzuholen. Diese Straße ist übrigens bewohnt und dementsprechend gepflegter. Warum das Auto immer so weit weg vom Gefängnistor hielt, erklärt sich filmtechnisch: Die Abfahrt musste perfekt mit der Kamera eingefangen werden, und dafür war schlichtweg eine längere Anfahrstrecke im Bild erforderlich.
+    </div>
+</div>
+
+<!-- Bild 21 -->
+<div class="gallery-item">
+    <img src="bild21.jpg" alt="Totale Ansicht des Fængselsvej am Gefängnis Vridsløselille" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Die Totale</strong>
+        Ein Gesamtüberblick einschließlich der querenden Straße unmittelbar vor dem Tor – eine Perspektive, die man in den Filmen eigentlich nur sehr selten sieht.
+    </div>
+</div>
+
+<!-- Bild 22 -->
+<div class="gallery-item">
+    <img src="bild22.jpg" alt="Olsenbande Bronzedenkmal am Ove Sprogøes Plads in Valby" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Bronzefiguren am Ove Sprogøes Plads</strong>
+        Im dahinterliegenden Restaurant dinierten wir schon zweimal. Danach ging es frisch gestärkt auf Entdeckungstour durch Valby.        
+    </div>
+</div>
+
+<!-- Bild 23 -->
+<div class="gallery-item">
+    <img src="bild23.jpg" alt="Asta Nielsen Strædet auf dem Studiogelände von Nordisk Film in Valby" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Asta Nielsen Strædet</strong>
+        Die Straße, in der Yvonne und Kjeld im Film ihre Wohnung hatten. Diese Gebäude gehörten in Wirklichkeit alle als Nebengebäude direkt zu den Filmstudios. Heute grenzt das Studiogelände direkt an dieser Straße linksseitig.
+    </div>
+</div>
+
+<!-- Bild 24 -->
+<div class="gallery-item">
+    <img src="bild24.jpg" alt="Blick in die entgegengesetzte Richtung der Asta Nielsen Strædet in Valby" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Asta Nielsen Strædet entgegengesetzt</strong>
+        Das Haus rechts ist noch original, während die Häuser auf der linken Seite alle neu gebaut sind. Nur der Holzzaun weiter vorne links, den man am Schatten erkennt, könnte ebenfalls noch aus der damaligen Zeit stammen. In Höhe des mittleren Dachrohrs vom Haus rechts, auf der linken Seite gegenüber, befand sich im Film die berühmte Hofeinfahrt zu Kjelds Wohnung.
+    </div>
+</div>
+
+<!-- Bild 25 -->
+<div class="gallery-item">
+    <img src="bild25.jpg" alt="Nahaufnahme auf Höhe des ehemaligen Hofeingangs in der Asta Nielsen Strædet" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Hofeingang nach links raus</strong>
+        Das direkte Blickfeld auf Höhe des ehemaligen Hofeingangs, wenn die Bande das Wohngelände verlassen hat und nach links abbog.
+    </div>
+</div>
+
+<!-- Bild 26 -->
+<div class="gallery-item">
+    <img src="bild26.jpg" alt="Blick aus dem ehemaligen Hofeingang nach rechts in Valby" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Hofeingang nach rechts raus</strong>
+        Das direkte Blickfeld auf Höhe des ehemaligen Hofeingangs, nun aber in die andere Richtung. Das Haus geradezu im Hintergrund ist noch original, der Rest ist alles neu gebaut. Da, wo links heute das große rote Haus steht, ging es früher zu einem Schotterparkplatz, auf dem Benny immer seinen Straßenkreuzer abstellte. Dort parkten auch einmal Hallandsen zusammen mit dem „Dummen Schwein“ und der Höllenmaschine im Lieferwagen. Etwa hinter dem neuen hellgelben Haus vorne rechts befand sich früher offenes Grasland, wo sich die Bande versteckte, wenn mal wieder die Polizei vor der Tür stand (der Hinterausgang der Wohnung führte dorthin), oder wo Børge an seinem Moped schraubte – die damaligen Requisiten- und Werkstattflächen.
+    </div>
+</div>
+
+<!-- Bild 27 -->
+<div class="gallery-item">
+    <img src="bild27.jpg" alt="Gebäudekomplex und Garageneinfahrt am Ende der Straße in Valby" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Am Ende der Straße</strong>
+        Dieses Haus ist noch absolut im gleichen Zustand wie früher, wie man in den Filmen gut vergleichen kann – ein Wohn- und Geschäftskomplexes aus den späten 1960er/frühen 1970er Jahren mit darunterliegender Tiefgarageneinfahrt.
+    </div>
+</div>
+
+<!-- Bild 28 -->
+<div class="gallery-item">
+    <img src="bild28.jpg" alt="Markante gelbe Backsteinwand am ehemaligen Parkplatz in Valby" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Charakteristische Wand</strong>
+        Auch diese markante Backsteinwand kann man in einer Einstellung im Film genau wiedererkennen, als der Renault-Lieferwagen vom Parkplatz abfährt.        
+    </div>
+</div>
+
+<!-- Bild 29 -->
+<div class="gallery-item">
+    <img src="bild29.jpg" alt="Steile Fußwegrampe am Søndre Fasanvej in Frederiksberg" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Rampenauffahrt am Søndre Fasanvej</strong>
+        Film Nr. 1: Der Polizeiwagen kommt von der Straße ab und fährt aus Versehen den steilen Fußweg hinauf. Wie man sieht, ist die Durchfahrt für einen Pkw durchaus möglich.        
+    </div>
+</div>
+
+<!-- Bild 30 -->
+<div class="gallery-item">
+    <img src="bild30.jpg" alt="Baumgesäumter Parkweg oberhalb des Søndre Fasanvej in Frederiksberg" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Die Fahrt unter den Bäumen</strong>
+        Im Film sieht man kurz, wie der Wagen oben zwischen den Bäumen entlangfährt. Ein Plausibilitätscheck anhand des Fotos ergibt, daß dies problemlos möglich war.        
+    </div>
+</div>
+
+<!-- Bild 31 -->
+<div class="gallery-item">
+    <img src="bild31.jpg" alt="Steile Steintreppe am Søndre Fasanvej in Frederiksberg" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Die Abfahrt</strong>
+        Am Ende des oberen Weges folgt die berühmte Treppe, über die das Fahrzeug hinabpolterte. Auch dieser Stunt war problemlos machbar, sofern der Wagen oben exakt in die richtige Ausgangsposition gebracht wurde. Das Gitter sieht fast so aus, als hätte man die Treppe seit 1968 sicherheitshalber für weitere Verfolgungsjagden gesperrt!
+    </div>
+</div>
+
+<!-- Nachfund 3: Kunstindustrimuseet / Designmuseum Danmark (Film Nr. 1) -->
+<div class="gallery-item">
+    <img src="bild31a.jpg" alt="Eingangstor des Designmuseum Danmark in der Bredgade 68" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Designmuseum Danmark</strong>
+        Aus Film Nr. 1 (<em>»Die Olsenbande«</em>, 1968): In diesem Gebäude – dem damaligen Kunstgewerbemuseum (<em>Kunstindustrimuseet</em>) – stahl die Bande den goldenen Kaiseraufsatz aus dem Besitz der Hohenzollern, der dort anlässlich einer bayerischen Kulturwoche ausgestellt war. Im Film sieht man am Straßenrand Parkverbotsschilder, die eigens für die damaligen Filmaufnahmen aufgestellt wurden. Egon beobachtete von genau dieser Stelle aus das Museum.
+    </div>
+</div>
+
+        <div class="gallery-item">
+            <video autoplay muted loop playsinline controls style="width: 100%; border-radius: 6px; display: block; background: #000;">
+                <source src="ko1.webm" type="video/webm">
+                Dein Browser unterstützt dieses Video-Format leider nicht.
+            </video>
+            <div class="caption"><strong>Anfahrt durch die Allee von Schloss Vallø</strong>
+ 		Die Hinfahrt zum Schloss aus der Fahrerperspektive. Im achten Film (<em>»Die Olsenbande sieht rot«</em>) sieht man die anfahrenden Catering-Wagen und Limousinen für das große Festessen zwar nur seitlich in der Allee, dennoch ist diese direkte Perspektive beim Hineinfahren äußerst interessant und fängt die Stimmung vor Ort perfekt ein.
+                <span style="color: #888; font-size: 0.85em; font-family: sans-serif; display: block; margin-top: 5px;">
+                </span>
+            </div>
+        </div>
+
+
+<!-- Bild 32 -->
+<div class="gallery-item">
+    <img src="bild32.jpg" alt="Steinerne Schlossbrücke am Schloss Vallø" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Die Schlossbrücke (Vallø Slot)</strong>
+        Über diese steinerne Brücke fuhren die Fahrzeuge der Gäste und des Partyservice direkt in das Schloss hinein.
+    </div>
+</div>
+
+<!-- Bild 33 -->
+<div class="gallery-item">
+    <img src="bild33.jpg" alt="Schloss Vallø mit seinem markanten runden Backsteinturm" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Schloss Vallø</strong>
+        In diesem Gemäuer scheiterte der Versuch, die wertvolle Ming-Vase zu bekommen. Übrigens besitzt das Schloss etwas abseits einen mit einer hohen Mauer eingezäunten eigenen Friedhof. Das könnte gut die Inspiration für das Drehbuch gewesen sein, in dem die Vorfahren direkt im Keller eingemauert wurden. Aber wie so oft gilt auch hier: Die Szenen im Büro sowie in den tiefen Gewölben wurden im Studio gedreht. Der angrenzende Schlosspark ist jedoch frei begehbar.
+    </div>
+</div>
+
+<!-- Bild 34 -->
+<div class="gallery-item">
+    <img src="bild34.jpg" alt="Straßenschild Køgevej auf dem Weg zum Kalksteinbruch Faxe" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Auf dem Weg zum Kalksteinbruch Faxe</strong>
+        Über den Køgevej geht es direkt in Richtung des berühmten Abbaugebiets Faxe Kalkbrud.
+    </div>
+</div>
+
+<!-- Bild 35 -->
+<div class="gallery-item">
+    <img src="bild35.jpg" alt="Blick in den riesigen hellen Tagebau des Kalksteinbruchs Faxe" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Der Tagebau</strong>
+        Ein gewaltiger Tagebau tut sich vor einem auf, mittlerweile tief in die Landschaft hineingefressen. Da hier über Jahrzehnte emsig abgebaut wurde, dürfte der exakte Originalzustand von früher nicht mehr erhalten sein, als Egon auf einem Stuhl sitzend vom „Dummen Schwein“ in die Luft gesprengt werden sollte.
+    </div>
+</div>
+
+<!-- Bild 36 -->
+<div class="gallery-item">
+    <img src="bild36.jpg" alt="Helle Kalksteinhalden und Abbaufläche im Steinbruch Faxe" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Möglicher Drehort im Steinbruch</strong>
+        Irgendwo – vielleicht genau hier – könnte der damalige Drehort gewesen sein. Als Sprengladungen dienten bei den Dreharbeiten selbstverständlich nur harmlose Schwarzpulver-Effektladungen. Das berühmte Schotterförderband, auf dem Egon direkt auf den Brecher zufuhr, war eine separate Anlage auf dem Gelände des angrenzenden Kalk- und Schotterwerks.
+    </div>
+</div>
+
+<!-- Bild 37 -->
+<div class="gallery-item">
+    <img src="bild37.jpg" alt="Ortsausgangsschild Gedser direkt an der Ostseeküste" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Gedser</strong>
+        Hier am Ufer der Ostsee liegt der südlichste Punkt Dänemarks und der Fährhafen für die Autofähren zurück nach Rostock.
+    </div>
+</div>
+
+<!-- Bild 38 -->
+<div class="gallery-item">
+    <img src="bild38.jpg" alt="Hinweisschild zum Eisenbahnmuseum Gedser Remise" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Gedser Remise (Eisenbahnmuseum)</strong>
+        Als wir dort ankamen, war das Museum leider gerade geschlossen und wir standen vor verschlossenen Türen.        
+    </div>
+</div>
+
+<!-- Bild 39 -->
+<div class="gallery-item">
+    <img src="bild39.jpg" alt="Das berühmte gelbe Stellwerk Det Gule Palæ in Gedser" onclick="openLightbox(this)" style="width: 100%; height: 220px; object-fit: cover; border-radius: 4px; cursor: pointer;">            
+    <div class="caption">
+        <strong>Das Stellwerk »Det Gule Palæ«</strong>
+        In diesem markanten gelben Haus, das ursprünglich mitten in Kopenhagen an den Gleisen stand und in Gänze hierher verlegt wurde, befand sich die Arbeitsstelle der Bahnmitarbeiter Brodersen und Godtfredsen. Beim Warten auf die Zufahrt zur Fähre steht man in der Autoschlange direkt daneben und kann unverbaut wunderbare Fotos machen. Beachtenswert ist auch der kleine eingezäunte Schrebergarten davor, in dem zum Fahrplanwechsel die Fahne gehisst und Kaffee und Kuchen gereicht wurden. Die Innenaufnahmen fanden natürlich im Studio statt – mit Ausnahme der Szenen, in denen die beiden aus dem schrägen Fenster hinausguckten.
+    </div>
+</div>
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+<!-- Zurück nach oben Schaltfläche -->
+<div style="text-align: center; margin: 40px 0 20px 0;">
+  <button onclick="window.scrollTo({top: 0, behavior: 'smooth'});" 
+          style="padding: 12px 24px; font-size: 16px; background-color: #2c5e50; color: white; border: none; border-radius: 6px; cursor: pointer;">
+    ↑ Zurück nach oben
+  </button>
+</div>
+
+
+<div id="YFB_"><script type="text/javascript" async src="https://www.yogizaehler.de/Besucherzaehler/z_003.php?id=0675821262&besucher&f1=lime&f2=$DDDDDD&f3=$8B78FE&f4=$5050BB&f5=white"></script></div><noscript><img src="https://www.yogizaehler.de/Besucherzaehler/z_000.php?id=0675821262" alt=""></noscript>
+
+
+
+
+    <!-- Das einklappbare Impressum am Seitenende -->
+    <footer>
+        <details>
+            <summary>⚖️ Impressum anzeigen / ausblenden</summary>
+            <div class="impressum-content">
+                <p><strong>Diensteanbieter gemäß § 5 DDG:</strong><br>
+                Michael Thate<br>
+                Malteserstr. 9<br>
+                12247 Berlin</p>
+                
+                <p><strong>Kontakt:</strong><br>
+                E-Mail: o00mt@fn.de<br>
+            </div>
+        </details>
+    </footer>
+
+
+
+    <!-- Die Lightbox-Box (standardmäßig unsichtbar) -->
+    <dialog id="lightbox" onclick="this.close()" style="border: none; background: transparent; padding: 0; max-width: 90vw; max-height: 90vh;">
+        <div style="position: relative; display: flex; justify-content: center; align-items: center;">
+            <img id="lightbox-img" src="" alt="Vergrößerte Ansicht" style="max-width: 100%; max-height: 85vh; border-radius: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); object-fit: contain;">
+            <span style="position: absolute; top: -40px; right: 0; color: white; font-size: 30px; font-family: Arial, sans-serif; cursor: pointer; user-select: none;">&times;</span>
+        </div>
+    </dialog>
+
+    <!-- Ein winziges Skript, das dem Browser sagt, welches Bild er öffnen soll -->
+    <script>
+        function openLightbox(imgElement) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = imgElement.src;
+            lightbox.showModal();
+        }
+    </script>
+    
+</body>
+</html>
